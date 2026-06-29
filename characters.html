@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personajes - Rick and Morty</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="characters.html">Personajes</a>
+            <a href="episodes.html">Episodios</a>
+            <button id="themeToggle">Cambiar Tema</button>
+            <button id="logoutBtn">Cerrar Sesión</button>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Gestión de Personajes</h2>
+        <input type="text" id="searchCharacter" placeholder="Buscar personaje por nombre...">
+        
+        <table id="charactersTable">
+            <thead>
+                <tr>
+                    <th data-sort="id">ID ↕</th>
+                    <th data-sort="name">Nombre ↕</th>
+                    <th data-sort="species">Especie ↕</th>
+                    <th data-sort="gender">Género ↕</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                </tbody>
+        </table>
+    </main>
+
+    <script src="js/api.js" defer></script>
+    <script src="js/theme.js" defer></script>
+    <script src="js/characters.js" defer></script>
+</body>
+</html>

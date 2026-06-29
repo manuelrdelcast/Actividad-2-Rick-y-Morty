@@ -1,0 +1,47 @@
+/* Variables para el modo Claro/Oscuro */
+:root {
+    --bg-color: #ffffff;
+    --text-color: #333333;
+    --primary-color: #00b5cc;
+    --table-border: #dddddd;
+}
+
+[data-theme="dark"] {
+    --bg-color: #1a1a1a;
+    --text-color: #f4f4f4;
+    --primary-color: #82c91e;
+    --table-border: #444444;
+}
+
+/* Estilos globales */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Diseño Responsivo Básico */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid var(--table-border);
+    text-align: left;
+}
+
+/* Media Query para móviles */
+@media (max-width: 768px) {
+    table, thead, tbody, th, td, tr {
+        display: block;
+    }
+    th {
+        display: none; /* Ocultar encabezados en móvil para rediseño en tarjetas */
+    }
+}

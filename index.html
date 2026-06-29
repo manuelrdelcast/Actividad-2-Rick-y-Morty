@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rick and Morty System - Login</title>
+    
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <main class="container d-flex justify-content-center align-items-center vh-100">
+        <!-- Contenedor tipo tarjeta -->
+        <div class="card p-4 shadow" style="width: 100%; max-width: 400px;">
+            <h1 class="text-center mb-4">Iniciar Sesión</h1>
+            
+            <form id="loginForm">
+                <!-- Campo Correo -->
+                <div class="mb-3">
+                    <label for="email" class="form-label">Correo Electrónico:</label>
+                    <input type="email" class="form-control" id="email" required>
+                </div>
+                
+                <!-- Campo Contraseña -->
+                <div class="mb-3">
+                    <label for="password" class="form-label">Contraseña:</label>
+                    <input type="password" class="form-control" id="password" required>
+                </div>
+                
+                <!-- Botón de Envío -->
+                <button type="submit" class="btn btn-primary w-100 mb-3">Entrar</button>
+                
+                <!-- Enlace de recuperación -->
+                <div class="text-center">
+                    <a href="#" id="forgotPassword" class="text-decoration-none">¿Olvidaste tu contraseña?</a>
+                </div>
+            </form>
+        </div>
+    </main>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
