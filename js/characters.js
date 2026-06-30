@@ -17,10 +17,15 @@ function initIndexedDB() {
     
     request.onupgradeneeded = (event) => {
         const localDb = event.target.result;
+        // Creamos personajes si no existe
         if (!localDb.objectStoreNames.contains('characters')) {
             localDb.createObjectStore('characters', { keyPath: 'id' });
         }
-    };
+        // Creamos episodios por si el usuario entra aquí primero
+        if (!localDb.objectStoreNames.contains('episodes')) {
+            localDb.createObjectStore('episodes', { keyPath: 'id' });
+        }
+    }
     
     request.onsuccess = (event) => {
         db = event.target.result;

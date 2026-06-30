@@ -17,9 +17,11 @@ function initEpisodesDB() {
     
     request.onupgradeneeded = (event) => {
         const localDb = event.target.result;
+        // Creamos episodios si no existe
         if (!localDb.objectStoreNames.contains('episodes')) {
             localDb.createObjectStore('episodes', { keyPath: 'id' });
         }
+        // Creamos personajes por si el usuario entra aquí primero
         if (!localDb.objectStoreNames.contains('characters')) {
             localDb.createObjectStore('characters', { keyPath: 'id' });
         }
