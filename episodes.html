@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Rick y Morty - Episodios</title>
+    
+    <script>
+        if (localStorage.getItem('session_active') !== 'true') {
+            window.location.href = 'index.html';
+        }
+    </script>
+
+    <script>
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.setAttribute('data-bs-theme', 'dark');
+        }
+        document.head.insertAdjacentHTML('beforeend', '<style id="bloqueo-animaciones">*, *::before, *::after { transition: none !important; }</style>');
+        document.addEventListener('DOMContentLoaded', () => {
+            const bloqueador = document.getElementById('bloqueo-animaciones');
+            if (bloqueador) bloqueador.remove();
+        });
+    </script>
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg bg-body-tertiary px-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="characters.html">API Rick y Morty</a>
+                <div class="navbar-nav me-auto flex-row gap-3">
+                    <a class="nav-link" href="characters.html">Personajes</a>
+                    <a class="nav-link active fw-bold" href="episodes.html">Episodios</a>
+                </div>
+                <div class="d-flex gap-2">
+                    <button id="themeToggle" class="btn btn-outline-secondary d-inline-flex align-items-center justify-content-center">Cambiar Tema</button>
+                    <button id="logoutBtn" class="btn btn-danger">Cerrar Sesión</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container my-4">
+        <h2 class="mb-4">Gestión de Episodios</h2>
+        
+        <div class="row mb-4">
+            <div class="col-md-6 col-12">
+                <input type="text" id="searchEpisode" class="form-control" placeholder="Buscar episodio por nombre...">
+            </div>
+        </div>
+
+        <table id="episodesTable" class="table table-striped table-hover align-middle">
+            <thead>
+                <tr>
+                    <th data-sort="id">ID</th>
+                    <th data-sort="name">Nombre</th>
+                    <th data-sort="air_date">Fecha de Emisión</th>
+                    <th data-sort="episode">Código</th>
+                    <th>Ficha Técnica</th> <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                </tbody>
+        </table>
+
+        <div class="text-center my-4">
+            <button id="loadMoreEpisodesBtn" class="btn btn-primary btn-lg px-4 shadow-sm">Cargar más episodios</button>
+        </div>
+    </main>
+
+    <script src="js/bootstrap.bundle.min.js" defer></script>
+    <script src="js/auth.js" defer></script>
+    <script src="js/theme.js" defer></script>
+    <script src="js/episodes.js" defer></script>
+</body>
+</html>

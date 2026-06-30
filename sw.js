@@ -2,6 +2,8 @@ const CACHE_NAME = 'rick-morty-cache-v1';
 const urlsToCache = [
     '/',
     '/index.html',
+    '/register.html',
+    '/password-recovery.html',
     '/characters.html',
     '/episodes.html',
     '/css/styles.css',

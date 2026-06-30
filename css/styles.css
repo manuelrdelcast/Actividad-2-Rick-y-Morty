@@ -1,47 +1,211 @@
-/* Variables para el modo Claro/Oscuro */
+/* ==========================================================================
+   css/styles.css - Estilos personalizados y variables (Sin !important)
+   ========================================================================== */
+
+/* --- Variables de paleta de colores personalizadas --- */
 :root {
-    --bg-color: #ffffff;
-    --text-color: #333333;
-    --primary-color: #00b5cc;
-    --table-border: #dddddd;
+    --rm-primary: #00b5cc;       /* Azul Rick */
+    --rm-secondary: #82c91e;     /* Verde Portal */
+    --card-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+    --transition-speed: 0.4s;
 }
 
-[data-theme="dark"] {
-    --bg-color: #1a1a1a;
-    --text-color: #f4f4f4;
-    --primary-color: #82c91e;
-    --table-border: #444444;
+/* --- Optimización de Contraste Extremo para Modo Oscuro --- */
+[data-bs-theme="dark"] {
+    --rm-primary: #00b5cc;       /* Mantener el azul Rick vibrante */
+    --rm-secondary: #82c91e;     /* Verde Portal nítido */
+    
+    /* Forzar fondos de tarjeta ligeramente más claros que el fondo general */
+    --bs-card-bg: #212529;       
+    --bs-body-bg: #121212;       
 }
 
-/* Estilos globales */
+/* Aplicar mayor claridad a las fuentes de los formularios en modo oscuro */
+[data-bs-theme="dark"] .form-label {
+    color: #f8f9fa;             /* Blanco tiza de alto contraste */
+    font-weight: 500;
+    letter-spacing: 0.3px;
+}
+
+[data-bs-theme="dark"] .text-muted {
+    color: #dee2e6;             /* Gris claro muy legible */
+}
+
+/* Resaltar los campos de texto (Inputs) para que no parezcan deshabilitados */
+[data-bs-theme="dark"] .form-control {
+    background-color: #2b3035;   /* Fondo interno del input diferenciado */
+    border: 1px solid #495057;   /* Bordes definidos */
+    color: #ffffff;             /* Texto interno puramente blanco */
+}
+
+/* Cambio sutil al enfocar el elemento para dar feedback visual */
+[data-bs-theme="dark"] .form-control:focus {
+    background-color: #31373c;
+    border-color: var(--rm-primary);
+    color: #ffffff;
+}
+
+/* Mejorar los enlaces de navegación secundaria abajo de las tarjetas */
+[data-bs-theme="dark"] .text-secondary {
+    color: #adb5bd;
+    transition: color 0.2s ease;
+}
+
+[data-bs-theme="dark"] .text-secondary:hover {
+    color: #ffffff;
+}
+
+/* --- Estilos Generales y Transición Fluida --- */
 body {
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    transition: background-color 0.3s, color 0.3s;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
 }
 
-/* Diseño Responsivo Básico */
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
+/* --- Selectores con mayor especificidad para ganarle a Bootstrap sin !important --- */
+
+body .btn-primary {
+    background-color: var(--rm-primary);
+    border-color: var(--rm-primary);
+    color: #ffffff;
+    font-weight: 600;
+    transition: all 0.2s ease-in-out;
 }
 
-th, td {
-    padding: 12px;
-    border: 1px solid var(--table-border);
-    text-align: left;
+body .btn-primary:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 181, 204, 0.3);
 }
 
-/* Media Query para móviles */
+body .btn-success {
+    background-color: var(--rm-secondary);
+    border-color: var(--rm-secondary);
+    color: #ffffff;
+    font-weight: 600;
+    transition: all 0.2s ease-in-out;
+}
+
+body .btn-success:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+
+/* --- Tarjetas de Autenticación (Efecto sutil) --- */
+body .card {
+    border: none;
+    border-radius: 16px;
+    box-shadow: var(--card-shadow);
+    transition: transform var(--transition-speed) ease, background-color var(--transition-speed) ease;
+}
+
+/* --- Inputs Modernos --- */
+.form-control {
+    border-radius: 8px;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease;
+}
+
+[data-theme="dark"] .form-control {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.form-control:focus {
+    border-color: var(--rm-primary);
+    box-shadow: 0 0 0 0.25rem rgba(0, 181, 204, 0.25);
+}
+
+/* --- Tablas Estilizadas (Módulos de Personajes y Episodios) --- */
+body .table {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    vertical-align: middle;
+}
+
+/* Aumentamos la especificidad apuntando a las celdas del encabezado de la tabla */
+body .table thead th {
+    background-color: var(--rm-primary);
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    border: none;
+}
+
+/* --- Barra de Navegación del Sistema --- */
+.navbar {
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="dark"] .navbar {
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    color: var(--rm-primary);
+    letter-spacing: -0.5px;
+}
+
+/* ==========================================================================
+   Diseño Responsivo Móvil (100% Responsive mediante CSS Avanzado)
+   ========================================================================== */
 @media (max-width: 768px) {
-    table, thead, tbody, th, td, tr {
+    #charactersTable, #charactersTable thead, #charactersTable tbody, #charactersTable th, #charactersTable td, #charactersTable tr,
+    #episodesTable, #episodesTable thead, #episodesTable tbody, #episodesTable th, #episodesTable td, #episodesTable tr {
         display: block;
     }
-    th {
-        display: none; /* Ocultar encabezados en móvil para rediseño en tarjetas */
+
+    #charactersTable thead, #episodesTable thead {
+        display: none;
     }
+
+    #charactersTable tr, #episodesTable tr {
+        margin-bottom: 1.5rem;
+        background-color: var(--bs-card-bg);
+        border: 1px solid rgba(0,0,0,0.1);
+        border-radius: 12px;
+        padding: 1rem;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    }
+
+    [data-theme="dark"] #charactersTable tr, [data-theme="dark"] #episodesTable tr {
+        border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    #charactersTable td, #episodesTable td {
+        text-align: right;
+        padding: 0.5rem 0;
+        border: none;
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    #charactersTable td::before {
+        font-weight: bold;
+        color: var(--rm-primary);
+        content: "Dato:";
+    }
+    #charactersTable td:nth-of-type(1)::before { content: "ID:"; }
+    #charactersTable td:nth-of-type(2)::before { content: "Nombre:"; }
+    #charactersTable td:nth-of-type(3)::before { content: "Especie:"; }
+    #charactersTable td:nth-of-type(4)::before { content: "Género:"; }
+    #charactersTable td:nth-of-type(5)::before { content: "Acción:"; }
+
+    #episodesTable td::before {
+        font-weight: bold;
+        color: var(--rm-primary);
+        content: "Dato:";
+    }
+    #episodesTable td:nth-of-type(1)::before { content: "ID:"; }
+    #episodesTable td:nth-of-type(2)::before { content: "Nombre:"; }
+    #episodesTable td:nth-of-type(3)::before { content: "Emisión:"; }
+    #episodesTable td:nth-of-type(4)::before { content: "Código:"; }
+    #episodesTable td:nth-of-type(5)::before { content: "Acción:"; }
 }
